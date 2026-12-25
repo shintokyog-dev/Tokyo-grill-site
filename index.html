@@ -239,6 +239,7 @@
   .hours li span:first-child{color:var(--ink-soft);font-weight:600}
   .hours li.today{color:var(--orange)}
   .hours li.today span:first-child{color:var(--orange)}
+  .hours li.today.closed,.hours li.today.closed span:first-child{color:var(--red)}
   .hours li.closed span:last-child{color:var(--red)}
   address{font-style:normal;font-size:15px;line-height:1.6}
   .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -479,12 +480,7 @@ sel.innerHTML = '<option value="">Not sure yet</option>' + PACKS.map(function(p)
 }).join('');
 
 /* ---------- hours ---------- */
-var todayIdx = (new Date().getDay() + 6) % 7; /* 0 = Monday */
-document.getElementById('hours').innerHTML = HOURS.map(function(h, i){
-  var closed = h[1] === 'Closed';
-  return '<li class="'+(i===todayIdx?'today ':'')+(closed?'closed':'')+'">'+
-         '<span>'+h[0]+'</span><span>'+h[1]+'</span></li>';
-}).join('');
+/* (the hours list is rendered below, after Pacific-time helpers) */
 
 /* open / closed in Pacific time */
 function ptParts(){
@@ -496,6 +492,22 @@ function ptParts(){
   f.forEach(function(p){ o[p.type] = p.value; });
   return o;
 }
+
+/* ---------- hours list ---------- */
+(function(){
+  var p = ptParts();
+  var ymd = p.year + '-' + p.month + '-' + p.day;
+  var todayIdx = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday);
+  var todayHoliday = HOLIDAYS[ymd];
+  document.getElementById('hours').innerHTML = HOURS.map(function(h, i){
+    var isToday = i === todayIdx;
+    var holiday = isToday && todayHoliday;
+    var closed = h[1] === 'Closed' || holiday;
+    return '<li class="'+(isToday?'today ':'')+(closed?'closed ':'')+'">'+
+           '<span>'+h[0]+'</span><span>'+(holiday ? 'Closed' : h[1])+'</span></li>';
+  }).join('');
+})();
+
 (function(){
   var p = ptParts();
   var day = p.weekday;
