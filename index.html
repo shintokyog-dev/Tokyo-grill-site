@@ -438,6 +438,10 @@ const HOURS = [
   ['Saturday','Closed'],
   ['Sunday','Closed']
 ];
+const HOLIDAYS = {
+  '2026-12-25': 'Closed today · Christmas Day',
+  '2027-01-01': 'Closed today · New Year’s Day'
+};
 
 /* ---------- render menu ---------- */
 function renderList(el, rows){
@@ -485,7 +489,8 @@ document.getElementById('hours').innerHTML = HOURS.map(function(h, i){
 /* open / closed in Pacific time */
 function ptParts(){
   var f = new Intl.DateTimeFormat('en-US', {
-    timeZone:'America/Los_Angeles', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false
+    timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit',
+    weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false
   }).formatToParts(new Date());
   var o = {};
   f.forEach(function(p){ o[p.type] = p.value; });
@@ -494,13 +499,18 @@ function ptParts(){
 (function(){
   var p = ptParts();
   var day = p.weekday;
+  var dateStr = p.year + '-' + p.month + '-' + p.day;
+  var holidayMsg = HOLIDAYS[dateStr];
   var mins = parseInt(p.hour,10)*60 + parseInt(p.minute,10);
   var weekday = ['Mon','Tue','Wed','Thu','Fri'].indexOf(day) >= 0;
-  var open = weekday && mins >= 11*60 && mins < 21*60;
+  var open = !holidayMsg && weekday && mins >= 11*60 && mins < 21*60;
   var box = document.getElementById('status');
   var txt = document.getElementById('statusText');
   if (open){
     txt.textContent = 'Open now · until 9:00 pm';
+  } else if (holidayMsg) {
+    box.classList.add('closed');
+    txt.textContent = holidayMsg;
   } else {
     box.classList.add('closed');
     txt.textContent = (day === 'Sat' || day === 'Sun')
