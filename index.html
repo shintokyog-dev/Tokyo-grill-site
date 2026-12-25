@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo Grill</title>
+<style>
+  :root{
+    --paper:#f7f1e6;
+    --paper-2:#efe6d6;
+    --ink:#211d18;
+    --ink-soft:#6b6156;
+    --line:#d8cbb6;
+    --orange:#c9601f;
+    --orange-2:#e0813a;
+    --red:#9c2f27;
+    --green:#3f6f4a;
+    --shadow:0 2px 0 rgba(33,29,24,.08);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#191613;
+      --paper-2:#221d18;
+      --ink:#f2e9db;
+      --ink-soft:#a79a89;
+      --line:#3a3229;
+      --orange:#e88a41;
+      --orange-2:#f0a25e;
+      --red:#d4685d;
+      --green:#7fb489;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{margin:0;height:100%;overflow:hidden}
+  body{margin:0;height:100%;overflow:hidden}
+  #screen{
+    height:100%;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:contain;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom));
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard, -apple-system, system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 50% -20%, rgba(232,138,65,.28), transparent 60%),
+      linear-gradient(180deg, var(--paper-2), var(--paper));
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero .wrap{padding-top:38px;padding-bottom:30px;text-align:center}
+  .seal{
+    width:74px;height:74px;margin:0 auto 14px;
+    border:2px solid var(--red);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--red);
+    font-family:"Black Han Sans", Jua, sans-serif;
+    font-size:26px;letter-spacing:.02em;
+    transform:rotate(-6deg);
+    background:rgba(156,47,39,.06);
+  }
+  h1{
+    font-family:"Black Han Sans", Jua, sans-serif;
+    font-weight:400;
+    font-size:clamp(38px, 11vw, 58px);
+    line-height:.98;
+    letter-spacing:.01em;
+    margin:0 0 6px;
+    text-transform:uppercase;
+  }
+  .tagline{
+    font-family:"Barlow Condensed", Pretendard, sans-serif;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:13.5px;
+    font-weight:600;
+    box-shadow:var(--shadow);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .status.closed .dot{background:var(--red)}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0 6px}
+  .eyebrow{
+    font-family:"Barlow Condensed", Pretendard, sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.24em;
+    font-size:12px;
+    color:var(--orange);
+    margin:0 0 4px;
+  }
+  h2{
+    font-family:"Black Han Sans", Jua, sans-serif;
+    font-weight:400;
+    font-size:27px;
+    margin:0 0 14px;
+    line-height:1.05;
+  }
+  h2 .jp{
+    font-size:13px;
+    letter-spacing:.3em;
+    color:var(--ink-soft);
+    font-family:"Barlow Condensed", sans-serif;
+    display:block;
+    margin-top:4px;
+    text-transform:uppercase;
+  }
+  p.lead{color:var(--ink-soft);margin:0 0 18px;font-size:15px}
+
+  /* ---------- menu ---------- */
+  .tabs{
+    display:flex;gap:8px;overflow-x:auto;
+    margin:0 0 16px;padding:0 0 4px;
+    scrollbar-width:none;
+    min-width:0;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;
+    font-family:"Barlow Condensed", Pretendard, sans-serif;
+    text-transform:uppercase;letter-spacing:.14em;
+    font-size:14px;font-weight:600;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:transparent;color:var(--ink-soft);
+  }
+  .tab[aria-selected="true"]{
+    background:var(--ink);color:var(--paper);border-color:var(--ink);
+  }
+  ul.menu{list-style:none;margin:0;padding:0}
+  ul.menu li{
+    display:flex;align-items:baseline;gap:10px;
+    padding:11px 0;
+    border-bottom:1px dashed var(--line);
+    border-bottom-style:dashed;
+  }
+  ul.menu li:last-child{border-bottom:none}
+  .no{
+    font-family:"Barlow Condensed", sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--orange);
+    min-width:30px;
+    flex:0 0 auto;
+  }
+  .name{flex:1 1 auto;min-width:0}
+  .name b{font-weight:600;font-size:15.5px}
+  .name small{display:block;color:var(--ink-soft);font-size:12.5px;line-height:1.4;margin-top:1px}
+  .price{
+    font-family:"Barlow Condensed", sans-serif;
+    font-size:17px;font-weight:600;
+    letter-spacing:.02em;
+    flex:0 0 auto;
+  }
+  .hot{
+    display:inline-block;font-size:10px;font-weight:700;
+    font-family:"Barlow Condensed",sans-serif;letter-spacing:.12em;
+    color:var(--red);border:1px solid var(--red);border-radius:4px;
+    padding:0 4px;margin-left:5px;vertical-align:1px;
+  }
+
+  /* ---------- catering ---------- */
+  .catering{
+    background:linear-gradient(180deg, rgba(201,96,31,.07), transparent 70%);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    margin-top:34px;
+  }
+  .packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+  @media (max-width:430px){.packs{grid-template-columns:minmax(0,1fr)}}
+  .pack{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--paper);
+    padding:14px 14px 12px;
+    box-shadow:var(--shadow);
+  }
+  .pack h3{font-size:15px;margin:0 0 2px;font-weight:600;line-height:1.3}
+  .pack .serves{
+    font-family:"Barlow Condensed",sans-serif;letter-spacing:.12em;
+    text-transform:uppercase;font-size:11.5px;color:var(--ink-soft);
+  }
+  .pack .amt{
+    font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;
+    margin-top:8px;color:var(--orange);
+  }
+
+  form{display:grid;gap:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+  @media (max-width:430px){.row{grid-template-columns:minmax(0,1fr)}}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:4px}
+  input,textarea,select{
+    width:100%;font:inherit;font-size:15px;
+    color:var(--ink);background:var(--paper);
+    border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;
+  }
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--orange-2);outline-offset:1px}
+  textarea{resize:vertical;min-height:76px}
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:0}
+  .send{
+    display:block;text-align:center;text-decoration:none;
+    background:var(--orange);color:#fff;border-radius:12px;
+    padding:14px;font-weight:700;font-size:16px;border:none;
+  }
+  .save-note{font-size:12.5px;color:var(--green);min-height:18px;margin:0}
+
+  /* ---------- visit ---------- */
+  .visit{border-top:1px solid var(--line);margin-top:34px}
+  .visit-grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+  @media (max-width:560px){.visit-grid{grid-template-columns:minmax(0,1fr)}}
+  .hours{list-style:none;margin:0;padding:0;font-size:15px}
+  .hours li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .hours li:last-child{border-bottom:none}
+  .hours li span:first-child{color:var(--ink-soft);font-weight:600}
+  .hours li.today{color:var(--orange)}
+  .hours li.today span:first-child{color:var(--orange)}
+  .hours li.closed span:last-child{color:var(--red)}
+  address{font-style:normal;font-size:15px;line-height:1.6}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .links a{
+    text-decoration:none;font-size:14px;font-weight:600;
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;color:var(--ink);
+  }
+
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:12px;
+    padding:26px 18px 10px;
+  }
+
+  /* ---------- bottom bar ---------- */
+  .bar{
+    position:sticky;bottom:0;z-index:5;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    display:flex;gap:10px;
+  }
+  .bar a{
+    flex:1 1 0;text-align:center;text-decoration:none;
+    padding:12px;border-radius:12px;font-weight:700;font-size:15px;
+  }
+  .bar .call{background:var(--ink);color:var(--paper)}
+  .bar .cater{background:var(--orange);color:#fff}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="seal">東京</div>
+    <h1>Tokyo Grill</h1>
+    <p class="tagline">Japanese &middot; Teriyaki &middot; Portland</p>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking hours…</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="menu">
+    <p class="eyebrow">Our Menu</p>
+    <h2>Grilled to order<span class="jp">Main Menu &middot; Sides &middot; Sauces</span></h2>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="main" aria-selected="true">Main Menu</button>
+      <button class="tab" role="tab" data-tab="sides" aria-selected="false">Sides</button>
+      <button class="tab" role="tab" data-tab="sauces" aria-selected="false">Extra Sauces</button>
+    </div>
+
+    <ul class="menu" id="main" role="tabpanel"></ul>
+    <ul class="menu" id="sides" role="tabpanel" hidden></ul>
+    <ul class="menu" id="sauces" role="tabpanel" hidden></ul>
+  </section>
+
+  <section class="catering" id="catering">
+    <p class="eyebrow">Catering</p>
+    <h2>Feeding a group?<span class="jp">Office lunches &amp; parties &middot; pickup</span></h2>
+    <p class="lead">Party trays made fresh, ready for pickup. Tell us the day and headcount and we'll confirm by phone.</p>
+
+    <div class="packs" id="packs"></div>
+
+    <form id="form" autocomplete="on">
+      <div class="row">
+        <div>
+          <label for="f-name">Name</label>
+          <input id="f-name" data-key="name" placeholder="Who should we ask for?">
+        </div>
+        <div>
+          <label for="f-phone">Phone</label>
+          <input id="f-phone" data-key="phone" type="tel" inputmode="tel" placeholder="503-000-0000">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="f-date">Date</label>
+          <input id="f-date" data-key="date" type="date">
+        </div>
+        <div>
+          <label for="f-time">Pickup time</label>
+          <input id="f-time" data-key="time" type="time">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="f-heads">Headcount</label>
+          <input id="f-heads" data-key="heads" type="number" min="1" inputmode="numeric" placeholder="10">
+        </div>
+        <div>
+          <label for="f-pack">Package</label>
+          <select id="f-pack" data-key="pack"></select>
+        </div>
+      </div>
+      <div>
+        <label for="f-notes">Anything else</label>
+        <textarea id="f-notes" data-key="notes" placeholder="Allergies, extra sauce, no salad…"></textarea>
+      </div>
+      <a class="send" id="sendLink" href="prompt:Tokyo Grill 홈페이지에서 케이터링 문의를 보냈어요. 내용 확인해 주세요.">Send catering request</a>
+      <p class="save-note" id="saveNote"></p>
+      <p class="hint">Or call us at <a href="tel:+15035953260" style="color:var(--orange);font-weight:600">503-595-3260</a> and we'll take it down.</p>
+    </form>
+  </section>
+
+  <section class="visit" id="visit">
+    <p class="eyebrow">Visit Us</p>
+    <h2>On Beaverton-Hillsdale Hwy<span class="jp">Open weekdays &middot; closed weekends</span></h2>
+    <div class="visit-grid">
+      <div>
+        <address>
+          <strong>Tokyo Grill</strong><br>
+          6551 SW Beaverton Hillsdale Hwy<br>
+          Portland, OR 97225
+        </address>
+        <div class="links">
+          <a href="tel:+15035953260">Call 503-595-3260</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Grill+6551+SW+Beaverton+Hillsdale+Hwy+Portland+OR+97225">Directions</a>
+        </div>
+      </div>
+      <div>
+        <ul class="hours" id="hours"></ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Tokyo Grill &middot; 6551 SW Beaverton Hillsdale Hwy, Portland, OR 97225</footer>
+
+<div class="bar">
+  <a class="cater" href="#catering">Catering</a>
+  <a class="call" href="tel:+15035953260">Call the shop</a>
+</div>
+</div><!-- /#screen -->
+
+<script>
+/* ---------- data ---------- */
+const MAIN = [
+  ['1','Chicken Teriyaki','Grilled chicken, teriyaki sauce, steamed rice & salad','15.35',0],
+  ['2','Special Spicy Chicken Teriyaki','Grilled chicken, homemade spicy sauce, rice & salad','16.90',1],
+  ['3','All White Meat Chicken Teriyaki','Pan-fried white meat chicken, rice & salad','18.70',0],
+  ['4','Pork Teriyaki','Grilled pork, teriyaki sauce, rice & salad','16.90',0],
+  ['5','Beef Teriyaki','Grilled beef, teriyaki sauce, rice & salad','21.45',0],
+  ['6','Grilled Salmon','Grilled salmon, rice & salad with homemade dressing','24.75',0],
+  ['8','Chicken & Pork Teriyaki Combo','Grilled chicken & pork, rice & salad','17.45',0],
+  ['9','Chicken & Beef Teriyaki Combo','Grilled chicken & beef, rice & salad','19.85',0],
+  ['10','Beef & Pork Teriyaki Combo','Grilled beef & pork, rice & salad','21.80',0],
+  ['11','Steamed Tofu','Steamed tofu, teriyaki sauce, rice & salad','12.45',0],
+  ['11-1','Deep-Fried Tofu','Deep-fried tofu, teriyaki sauce, rice & salad','13.70',0],
+  ['12','Yakisoba Noodles','Stir-fried noodles with vegetables','9.40',0],
+  ['12-1','Chicken Yakisoba','Grilled chicken with stir-fried noodles','18.15',0],
+  ['12-2','Pork Yakisoba','Grilled pork with stir-fried noodles','19.40',0],
+  ['12-3','Beef Yakisoba','Grilled beef with stir-fried noodles','23.75',0],
+  ['12-4','Salmon Yakisoba','Grilled salmon with stir-fried noodles','27.00',0],
+  ['12-5','Shrimp Yakisoba','Pan-fried shrimp (9 pcs) with stir-fried noodles','20.65',0],
+  ['12-6','Steamed Tofu Yakisoba','Steamed tofu (6 pcs) with stir-fried noodles','16.25',0],
+  ['12-7','Deep-Fried Tofu Yakisoba','Deep-fried tofu (6 pcs) with stir-fried noodles','17.50',0],
+  ['13','Shrimp Teriyaki','Pan-fried shrimp (9 pcs), rice & salad','18.20',0],
+  ['14','Chicken & Egg Roll Combo','Grilled chicken with a deep-fried egg roll','18.85',0],
+  ['15','Chicken & Gyoza Combo','Grilled chicken with 3 pcs deep-fried gyoza','18.20',0],
+  ['16','Chicken & Spring Roll','Chicken, spring rolls (2 pcs), rice & salad','18.85',0],
+  ['17','Galbi (Short Ribs)','Grilled short ribs in galbi sauce, rice & salad','39.50',0]
+];
+const SIDES = [
+  ['','Bowl of Rice','Steamed','3.70',0],
+  ['','Brown Rice','Steamed','4.95',0],
+  ['','Miso Soup','Light broth with miso paste','3.45',0],
+  ['','Green Salad','Fresh lettuce with homemade dressing','5.40',0],
+  ['','Kimchi','Salted and fermented napa cabbage','5.45',0],
+  ['','Gyoza (6 pcs)','Deep-fried potstickers','7.50',0],
+  ['','Egg Roll (1 pc)','Deep-fried','4.55',0],
+  ['','Veggie Spring Roll (5 pcs)','Deep-fried veggie spring roll','9.45',0],
+  ['','Shrimp Tempura (5 pcs)','Deep-fried shrimp','8.45',0]
+];
+const SAUCES = [
+  ['','Homemade Teriyaki Sauce','','0.35',0],
+  ['','Homemade Spicy Sauce','','2.00',1],
+  ['','Homemade Dressing','','1.50',0]
+];
+const PACKS = [
+  ['Chicken Teriyaki Package','10 servings','150','Chicken teriyaki, rice, salad'],
+  ['Spicy Chicken Teriyaki Package','10 servings','162','Special spicy sauce, rice, salad'],
+  ['Beef & Chicken Teriyaki Combo','10 servings','180','Beef & chicken, rice, salad'],
+  ['Chicken Yakisoba Tray','5 servings','87','Stir-fried noodles with chicken'],
+  ['Gyoza Party Tray','30 pieces','37','Deep-fried potstickers'],
+  ['Veggie Spring Rolls Tray','20 pieces','37','Deep-fried veggie rolls']
+];
+const HOURS = [
+  ['Monday','11:00 am – 9:00 pm'],
+  ['Tuesday','11:00 am – 9:00 pm'],
+  ['Wednesday','11:00 am – 9:00 pm'],
+  ['Thursday','11:00 am – 9:00 pm'],
+  ['Friday','11:00 am – 9:00 pm'],
+  ['Saturday','Closed'],
+  ['Sunday','Closed']
+];
+
+/* ---------- render menu ---------- */
+function renderList(el, rows){
+  el.innerHTML = rows.map(function(r){
+    var no = r[0] ? '<span class="no">'+r[0]+'.</span>' : '<span class="no"></span>';
+    var hot = r[4] ? '<span class="hot">SPICY</span>' : '';
+    var desc = r[2] ? '<small>'+r[2]+'</small>' : '';
+    return '<li>'+no+'<span class="name"><b>'+r[1]+'</b>'+hot+desc+'</span>'+
+           '<span class="price">$'+r[3]+'</span></li>';
+  }).join('');
+}
+renderList(document.getElementById('main'), MAIN);
+renderList(document.getElementById('sides'), SIDES);
+renderList(document.getElementById('sauces'), SAUCES);
+
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.setAttribute('aria-selected', String(t === tab));
+    });
+    ['main','sides','sauces'].forEach(function(id){
+      document.getElementById(id).hidden = (id !== tab.dataset.tab);
+    });
+  });
+});
+
+/* ---------- catering packs + select ---------- */
+document.getElementById('packs').innerHTML = PACKS.map(function(p){
+  return '<div class="pack"><h3>'+p[0]+'</h3><div class="serves">'+p[1]+'</div>'+
+         '<div class="amt">$'+p[2]+'</div></div>';
+}).join('');
+var sel = document.getElementById('f-pack');
+sel.innerHTML = '<option value="">Not sure yet</option>' + PACKS.map(function(p){
+  return '<option value="'+p[0]+' ($'+p[2]+', '+p[1]+')">'+p[0]+' — $'+p[2]+'</option>';
+}).join('');
+
+/* ---------- hours ---------- */
+var todayIdx = (new Date().getDay() + 6) % 7; /* 0 = Monday */
+document.getElementById('hours').innerHTML = HOURS.map(function(h, i){
+  var closed = h[1] === 'Closed';
+  return '<li class="'+(i===todayIdx?'today ':'')+(closed?'closed':'')+'">'+
+         '<span>'+h[0]+'</span><span>'+h[1]+'</span></li>';
+}).join('');
+
+/* open / closed in Pacific time */
+function ptParts(){
+  var f = new Intl.DateTimeFormat('en-US', {
+    timeZone:'America/Los_Angeles', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false
+  }).formatToParts(new Date());
+  var o = {};
+  f.forEach(function(p){ o[p.type] = p.value; });
+  return o;
+}
+(function(){
+  var p = ptParts();
+  var day = p.weekday;
+  var mins = parseInt(p.hour,10)*60 + parseInt(p.minute,10);
+  var weekday = ['Mon','Tue','Wed','Thu','Fri'].indexOf(day) >= 0;
+  var open = weekday && mins >= 11*60 && mins < 21*60;
+  var box = document.getElementById('status');
+  var txt = document.getElementById('statusText');
+  if (open){
+    txt.textContent = 'Open now · until 9:00 pm';
+  } else {
+    box.classList.add('closed');
+    txt.textContent = (day === 'Sat' || day === 'Sun')
+      ? 'Closed today · back Monday 11:00 am'
+      : (mins < 11*60 ? 'Closed · opens today at 11:00 am' : 'Closed now · opens tomorrow 11:00 am');
+  }
+})();
+
+/* ---------- form saving (one key per field) ---------- */
+var note = document.getElementById('saveNote');
+var noteTimer = null;
+function saveField(el){
+  try{
+    localStorage.setItem('catering.' + el.dataset.key, el.value);
+    note.textContent = 'Saved.';
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){ note.textContent = ''; }, 1200);
+  }catch(e){}
+}
+document.querySelectorAll('#form [data-key]').forEach(function(el){
+  try{
+    var v = localStorage.getItem('catering.' + el.dataset.key);
+    if (v !== null) el.value = v;
+  }catch(e){}
+  el.addEventListener('change', function(){ saveField(el); });
+  el.addEventListener('input', function(){ saveField(el); });
+});
+</script>
+</body>
+</html>
